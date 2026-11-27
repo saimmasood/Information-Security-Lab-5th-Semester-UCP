@@ -160,6 +160,7 @@ def decrypt_pair(matrix, a, b):
     return new_a + new_b
 
 
+
 def encrypt_playfair(plaintext, matrix):
 
     prepared = prepare_plaintext(plaintext)
