@@ -182,8 +182,8 @@ def encryptCeasar(plaintext,key):
     for i in range(len(plaintext)):
         if i.isalpha():
             old=alphabets.index(i)
-            new =key[keyIndex %len(key)]
-            cipherText= cipherText+(alphabets(old+new)%26)
+            new =(old+key)%26
+            cipherText= cipherText+alphabets[new]
         else:
             cipherText=cipherText+i
     return cipherText
@@ -194,3 +194,112 @@ def decryptCeasar(plainText,key):
 
 
 
+
+
+
+
+def encryptVigenere(plainText,key):
+    p=plainText.upper()
+    key=key.upper()
+    keyIndex=0
+    result=""
+    alphabets="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    for i in range(len(p)):
+        if i.isalpha():
+            old=alphabets.index(i)
+            new=alphabets.index(key[keyIndex %len(key)])
+
+            result=result+ alphabets[(old+new)%26]
+        else:
+            result=result+i
+    return result
+
+
+def decryptVigenere(cipherText,key):
+    c=cipherText.upper()
+    key=key.upper()
+    keyIndex=0
+    result=""
+    alphabets="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    for i in range(len(p)):
+        if i.isalpha():
+            old=alphabets.index(p[i])
+            new=alphabets.index(key[keyIndex %len(key)])
+
+            result=result - alphabets[(old+new)%26]
+            keyIndex=keyIndex+1
+        else:
+            result=result+i
+    return result
+
+
+
+
+
+
+
+
+
+
+def encryptAutokey(plain,key):
+
+    p=plain.upper()
+    key=key.upper()
+
+    keyStream=key
+    if(len(key)<len(p)):
+        keyStream=keyStream+p
+    keyStream=keyStream[:(len(p))]
+    result=""
+    keyIndex=0
+    alphabets="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    for i in range(len(p)):
+        if i.isalpha():
+            old=alphabets.index(p[i])
+            new=alphabets.index(keyStream[i])
+
+            result=result+alphabets[(old+new)%26]
+            keyIndex=keyIndex+1
+        else:
+            result=result+i
+
+    return result
+
+
+
+
+
+def decryptAutokey(cipherText,key):
+
+    cipherText=cipherText.upper()
+    key=key.upper()
+    keyIndex=0
+
+    result=""
+
+    alphabets="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    for i in range(len(cipherText)):
+
+        if i.isalpha():
+            c=alphabets.index(cipherText[i])
+
+            if(keyIndex<len(key)):
+                k=alphabets.index(key[keyIndex])
+
+            k= alphabets.index(result[i-len(key)])
+
+            p=(c-k)%26
+
+            result=result+alphabets[p]
+            keyIndex=keyIndex+1
+        else:
+            result=result+cipherText[i]
+    return result
+
+
+
+
+
+
+
+print("practiced for the 5th semester information security midterm")
