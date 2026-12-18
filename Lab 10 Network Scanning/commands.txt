@@ -9,22 +9,34 @@ sudo nmap -PE -sn NETWORK                 # Discover hosts using ICMP Echo reque
 sudo nmap -PS22,80,443 -sn NETWORK        # Discover hosts using TCP SYN probes on selected ports
 sudo nmap -sn NETWORK -oN hosts.txt       # Discover hosts and save results in a text file
 
+
 sudo nmap -sS $TARGET                     # Perform a TCP SYN (half-open) scan
 sudo nmap -p- -sS $TARGET                 # Scan all 65,535 TCP ports using SYN scan
 sudo nmap -sV $TARGET                     # Detect services and their versions
 sudo nmap -sU $TARGET                     # Scan UDP ports
 sudo nmap -sC $TARGET                     # Run Nmap's default scripts for extra service information
 
+
 sudo nmap -O $TARGET                      # Detect the target's operating system
 sudo nmap -A $TARGET                      # Perform aggressive scan (OS, versions, scripts and traceroute)
-sudo nmap -sA $TARGET                     # Perform ACK scan to examine firewall filtering
+
+
+sudo nmap -sA $TARGET    # Perform ACK scan to examine firewall filtering
+
+
+
 
 traceroute google.com                     # Display the network hops toward Google
-sudo nmap --traceroute $TARGET            # Trace the network route to the target using Nmap
+sudo nmap --traceroute $TARGET           # Trace the network route to the target using Nmap
 whois google.com                          # Retrieve domain-registration information
 
 sudo nmap -A $TARGET -oN scan_report.txt  # Save aggressive scan results in normal text format
 sudo nmap -A $TARGET -oX scan_report.xml  # Save aggressive scan results in XML format
 
-xsltproc scan_report.xml -o report.html   # Convert XML results into an HTML report
-firefox report.html                       # Open the HTML report in Firefox
+
+
+xsltproc scan_report.xml -o report.html   
+firefox report.html                       
+
+# Convert XML results into an HTML report
+# Open the HTML report in Firefox
