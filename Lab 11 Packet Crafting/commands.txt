@@ -1,0 +1,29 @@
+
+# TASK 1 - ICMP PACKET CRAFTING
+sudo hping3 -1 TARGET -c 5          # Send 5 ICMP packets
+sudo hping3 -1 TARGET --data 200    # Add 200 bytes of payload
+sudo hping3 -1 TARGET --ttl 1       # Set TTL to 1
+sudo hping3 -1 TARGET -a 1.2.3.4    # Spoof source IP (isolated lab only)
+
+# TASK 2 - TCP FLAG PACKETS
+sudo hping3 -S TARGET -p 80 -c 3    # Send SYN packets
+sudo hping3 -A TARGET -p 80         # Send ACK packet
+sudo hping3 -F TARGET -p 80         # Send FIN packet
+sudo hping3 -S -A -F TARGET -p 80   # Set SYN, ACK and FIN
+sudo hping3 -F -P -U TARGET -p 80   # Create Xmas-style packet
+
+# TASK 3 - UDP PACKETS
+sudo hping3 --udp TARGET -p 53              # Send UDP packet to port 53
+sudo hping3 --udp TARGET -p 53 --data 500   # Add 500 bytes of payload
+sudo hping3 --udp TARGET --rand-source      # Use random source IPs
+
+# TASK 4 - MONITORING
+top                              # Monitor system resources
+htop                             # Interactive resource monitor
+# Flood simulations: isolated, instructor-authorized lab only.
+
+# TASK 5 - PACKET CAPTURE
+sudo tcpdump -i eth0                         # Capture general traffic
+sudo tcpdump -i eth0 host TARGET             # Filter by target IP
+sudo tcpdump 'tcp[tcpflags] & tcp-syn != 0'  # Filter TCP SYN packets
+sudo tcpdump -vvv -i eth0 -w capture.pcap    # Save detailed packet capture
