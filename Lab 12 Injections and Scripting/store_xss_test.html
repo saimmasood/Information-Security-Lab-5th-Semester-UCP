@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Stored XSS Test Page</h2>
+  <form id="commentForm">
+    <input type="text" id="comment" placeholder="Leave a comment">
+    <button type="submit">Post Comment</button>
+  </form>
+  <div id="output"></div>
+
+  <script>
+    function renderStored(html) {
+      const output = document.getElementById('output');
+      output.innerHTML = html;
+      // Manually re-create and run any <script> tags, since innerHTML won't auto-execute them
+      output.querySelectorAll('script').forEach(oldScript => {
+        const newScript = document.createElement('script');
+        newScript.textContent = oldScript.textContent;
+        oldScript.replaceWith(newScript);
+      });
+    }
+
+    const saved = localStorage.getItem('comment');
+    if (saved) {
+      renderStored(saved);
+    }
+
+    document.getElementById('commentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const val = document.getElementById('comment').value;
+      localStorage.setItem('comment', val);
+      renderStored(val);
+    });
+
+    
+  </script>
+
+  
+   <h1 style="background-color: pink;">add this in the search bar remove the commas from the script tag
+    <"script>document.body.style.background='black'<"/script>
+  </h1>  
+</body>
+</html>
