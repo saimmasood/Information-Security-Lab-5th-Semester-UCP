@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>XSS Test Page</h2>
+  <form method="GET">
+    <input type="text" name="q" value="">
+    <button type="submit">Search</button>
+  </form>
+  <p>You searched for: <script>document.write(new URLSearchParams(window.location.search).get('q'))</script></p>
+
+  <h3>add this in the search bar , remove the commas from the scripts tags:
+    <div style="background-color: pink;"><"script>alert("XSS") <"/script>
+  </h3>
+</body>
+</html>
+

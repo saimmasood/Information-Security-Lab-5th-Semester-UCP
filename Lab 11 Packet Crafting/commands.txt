@@ -18,6 +18,8 @@ sudo hping3 --udp TARGET -p 53 --data 500   # Add 500 bytes of payload
 sudo hping3 --udp TARGET --rand-source      # Use random source IPs
 
 # TASK 4 - MONITORING
+$ sudo hping3 -S TARGET -p 80 --flood
+sudo hping3 -1 TARGET --flood
 top                              # Monitor system resources
 htop                             # Interactive resource monitor
 # Flood simulations: isolated, instructor-authorized lab only.
